@@ -329,6 +329,34 @@ class ServiceManager {
         }
         System.out.println();
     }
+
+    // P8: Objects as Arguments demonstration method
+    // Update booking status by passing Booking object as argument
+    public static void updateBookingStatus(Booking booking, String newStatus) {
+        if (booking != null) {
+            booking.status = newStatus;
+            System.out.println("Booking status updated to: " + newStatus);
+            saveData();  // save changes
+        } else {
+            System.out.println("Invalid booking!");
+        }
+    }
+
+    // Helper method to find booking by vehicle number and update status
+    public static void exampleUpdateStatus(Scanner sc) {
+        System.out.print("Enter Vehicle Number to update status: ");
+        String vehicleNo = sc.nextLine();
+
+        for (Booking b : bookings) {
+            if (b.vehicleNo.equals(vehicleNo)) {
+                System.out.print("Enter new status: ");
+                String newStatus = sc.nextLine();
+                updateBookingStatus(b, newStatus);
+                return;
+            }
+        }
+        System.out.println("Booking not found for vehicle: " + vehicleNo);
+    }
 }
 
 // --------------------------------------------------------
@@ -364,7 +392,8 @@ public class Main {
             System.out.println("4. Generate Bill");
             System.out.println("5. Admin Dashboard");
             System.out.println("6. View Service History");
-            System.out.println("7. Exit");
+            System.out.println("7. Update Booking Status ");
+            System.out.println("8. Exit");
 
             System.out.print("Enter Choice: ");
             int ch;
@@ -382,7 +411,8 @@ public class Main {
                 case 4: ServiceManager.generateBill(sc); break;
                 case 5: ServiceManager.adminDashboard(); break;
                 case 6: ServiceManager.viewServiceHistory(); break;
-                case 7:
+                case 7: ServiceManager.exampleUpdateStatus(sc); break;  // demo of P8
+                case 8:
                     System.out.println("Exiting System...");
                     ServiceManager.saveData();
                     ServiceManager.saveHistory();
